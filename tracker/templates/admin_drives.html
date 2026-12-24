@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Manage drives{% endblock %}
+{% block content %}
+<h1>Drives</h1>
+<p>{{ totals.placed }} of {{ totals.students }} registered students placed.</p>
+{% if drives %}
+<div class="scroll"><table>
+  <thead><tr><th>Company</th><th>Role</th><th>CTC (LPA)</th><th>Deadline</th><th>Applicants</th><th>Selected</th></tr></thead>
+  <tbody>
+  {% for d in drives %}
+  <tr><td><a href="{{ url_for('admin.applicants', drive_id=d.id) }}">{{ d.company }}</a></td><td>{{ d.job_role }}</td><td>₹{{ d.ctc_lpa }}</td>
+  <td>{{ d.deadline.strftime('%d %b %Y, %I:%M %p') }}</td><td>{{ d.applicants }}</td><td>{{ d.selected }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+<form class="panel" method="post">
+  <h2>Post a drive</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="grid">
+    <label>Company <input name="company" maxlength="100" value="{{ request.form.company }}" required></label>
+    <label>Job role <input name="job_role" maxlength="100" value="{{ request.form.job_role }}" required></label>
+    <label>CTC (LPA) <input type="number" name="ctc_lpa" min="0.1" max="200" step="0.01" value="{{ request.form.ctc_lpa }}" required></label>
+    <label>Minimum CGPA <input type="number" name="min_cgpa" min="0" max="10" step="0.01" value="{{ request.form.min_cgpa }}" required></label>
+    <label>Maximum backlogs <input type="number" name="max_backlogs" min="0" max="50" value="{{ request.form.max_backlogs or 0 }}" required></label>
+    <label>Deadline <input type="datetime-local" name="deadline" value="{{ request.form.deadline }}" required></label>
+  </div>
+  <fieldset>
+    <legend>Branches</legend>
+    {% for b in branches %}
+    <label class="check"><input type="checkbox" name="branches" value="{{ b }}" {{ 'checked' if b in request.form.getlist('branches') }}> {{ b }}</label>
+    {% endfor %}
+  </fieldset>
+  <button>Post drive</button>
+</form>
+{% endblock %}

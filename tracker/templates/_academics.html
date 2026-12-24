@@ -1,0 +1,7 @@
+<label>Branch
+  <select name="branch" required>
+    {% for b in branches %}<option {{ 'selected' if b == values.branch }}>{{ b }}</option>{% endfor %}
+  </select>
+</label>
+<label>CGPA <input type="number" name="cgpa" min="0" max="10" step="0.01" value="{{ values.cgpa }}" required></label>
+<label>Active backlogs <input type="number" name="backlogs" min="0" max="50" value="{{ values.backlogs or 0 }}" required></label>

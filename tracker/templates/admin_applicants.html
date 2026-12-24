@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ drive.company }} applicants{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('admin.drives') }}">Back to drives</a></p>
+<h1>{{ drive.company }}: {{ drive.job_role }}</h1>
+{% if applicants %}
+<div class="scroll"><table>
+  <thead><tr><th>Student</th><th>Branch</th><th>CGPA</th><th>Backlogs</th><th>Status</th><th>Move to</th></tr></thead>
+  <tbody>
+  {% for a in applicants %}
+  <tr><td>{{ a.name }}<br><span class="muted">{{ a.email }}</span></td><td>{{ a.branch }}</td><td>{{ a.cgpa }}</td><td>{{ a.backlogs }}</td>
+  <td><span class="status {{ a.status }}">{{ a.status|capitalize }}</span></td>
+  <td>
+    {% if next_statuses[a.status] %}
+    <form class="inline" method="post" action="{{ url_for('admin.change_status', application_id=a.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% for s in next_statuses[a.status] %}<button class="small" name="status" value="{{ s }}">{{ s|capitalize }}</button>{% endfor %}
+    </form>
+    {% else %}Final{% endif %}
+  </td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<p>No one has applied yet.</p>
+{% endif %}
+{% endblock %}

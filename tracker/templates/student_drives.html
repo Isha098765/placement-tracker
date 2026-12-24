@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Drives{% endblock %}
+{% block content %}
+<h1>Open drives</h1>
+{% for d in drives %}
+<article class="panel drive">
+  <div>
+    <h2>{{ d.company }}</h2>
+    <p>{{ d.job_role }}, ₹{{ d.ctc_lpa }} LPA</p>
+    <p class="muted">CGPA {{ d.min_cgpa }}+, {{ d.branches.replace(',', ', ') }}, closes {{ d.deadline.strftime('%d %b %Y, %I:%M %p') }}</p>
+  </div>
+  {% if d.status %}
+  <span class="status {{ d.status }}">{{ d.status|capitalize }}</span>
+  {% elif d.reasons %}
+  <p class="reasons">{{ d.reasons|join('. ') }}</p>
+  {% else %}
+  <form method="post" action="{{ url_for('student.apply', drive_id=d.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button aria-label="Apply to {{ d.company }}">Apply</button>
+  </form>
+  {% endif %}
+</article>
+{% else %}
+<p>No drives are open right now.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<form class="panel narrow" method="post">
+  <h1>Create a student account</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Name <input name="name" maxlength="100" value="{{ request.form.name }}" required></label>
+  <label>Email <input type="email" name="email" maxlength="190" value="{{ request.form.email }}" required></label>
+  <label>Password (8 or more characters) <input type="password" name="password" minlength="8" required></label>
+  {% with values = request.form %}{% include "_academics.html" %}{% endwith %}
+  <button>Create account</button>
+  <p>Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</form>
+{% endblock %}

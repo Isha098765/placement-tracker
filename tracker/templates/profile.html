@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<form class="panel narrow" method="post">
+  <h1>{{ student.name }}</h1>
+  <p>These details decide which drives you can apply to.</p>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% with values = student %}{% include "_academics.html" %}{% endwith %}
+  <button>Save</button>
+</form>
+{% endblock %}
